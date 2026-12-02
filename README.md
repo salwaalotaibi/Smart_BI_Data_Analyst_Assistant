@@ -2,8 +2,8 @@
 
 A multi-agent AI system (LangGraph) that takes a raw dataset and a business request, checks data quality, designs a BI dashboard (visuals + DAX measures), reviews its own design, renders a dashboard preview, and exports a final report after **human approval**.
 
-> **Team members:** Salwa Alotaibi
-> **Course:** Advanced Agentic AI Systems Engineering — SDAIA Academy
+**Team members:** Salwa Alotaibi
+**Course:** Advanced Agentic AI Systems Engineering — SDAIA Academy
 
 ---
 
