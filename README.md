@@ -35,8 +35,8 @@ BI developers, data analysts, and team leads who build dashboards (e.g., in Powe
 
 ```
 smart-bi-data-analyst-assistant/
-├── Smart_BI_Data_Analyst_Assistant_v2.ipynb # Main notebook (full project, Colab-ready)
-├── smart_bi_data_analyst_assistant_v2.py    # Same code as a plain Python script
+├── Smart_BI_Data_Analyst_Assistant.ipynb # Main notebook (full project, Colab-ready)
+├── smart_bi_data_analyst_assistant.py    # Same code as a plain Python script
 ├── requirements.txt                        # Python dependencies
 ├── README.md                               # This file
 └── (generated at runtime)
@@ -220,7 +220,7 @@ Step 9 of the notebook runs automated checks (17 in total) and prints `PASS` / `
 
 The project is designed for **Google Colab** (Colab Secrets, inline display, automatic report download). It also runs locally in Jupyter or as a script: the API key is then read from the `GROQ_API_KEY` environment variable and the report is saved without a download.
 
-1. Upload `Smart_BI_Data_Analyst_Assistant_v2.ipynb` to Google Colab (or open it from Drive).
+1. Upload `Smart_BI_Data_Analyst_Assistant.ipynb` to Google Colab (or open it from Drive).
 2. Create a free API key at [Groq Console](https://console.groq.com).
 3. In Colab, open the **Secrets** panel on the left and add:
    - Name: `GROQ_API_KEY`
