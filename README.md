@@ -2,7 +2,7 @@
 
 A multi-agent AI system (LangGraph) that takes a raw dataset and a business request, checks data quality, designs a BI dashboard (visuals + DAX measures), reviews its own design, renders a dashboard preview, and exports a final report after **human approval**.
 
-> **Team members:** _Name 1_ · _Name 2_ · _Name 3_
+> **Team members:** Salwa Alotaibi
 > **Course:** Advanced Agentic AI Systems Engineering — SDAIA Academy
 
 ---
@@ -222,7 +222,7 @@ The project is designed for **Google Colab** (Colab Secrets, inline display, aut
 
 1. Upload `Smart_BI_Data_Analyst_Assistant_v2.ipynb` to Google Colab (or open it from Drive).
 2. Create a free API key at [Groq Console](https://console.groq.com).
-3. In Colab, open the **🔑 Secrets** panel on the left and add:
+3. In Colab, open the **Secrets** panel on the left and add:
    - Name: `GROQ_API_KEY`
    - Value: your Groq key
    - Toggle **Notebook access: ON**
