@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Smart BI & Data Analyst Assistant (v2) — multi-agent LangGraph project."""
+"""Smart BI & Data Analyst Assistant — multi-agent LangGraph project."""
 
 # %% STEP 1 — INSTALL LIBRARIES
 # !pip install -q pandas numpy matplotlib langgraph langchain langchain-groq pydantic
@@ -52,7 +52,7 @@ def load_api_key() -> Optional[str]:
 
 GROQ_API_KEY = load_api_key()
 if not GROQ_API_KEY:
-    raise ValueError("GROQ_API_KEY not found. Add it in the Colab Secrets panel (🔑) or as an environment variable.")
+    raise ValueError("GROQ_API_KEY not found. Add it in the Colab Secrets panel or as an environment variable.")
 
 os.environ["GROQ_API_KEY"] = GROQ_API_KEY
 
@@ -594,7 +594,7 @@ def dashboard_renderer_node(state: DashboardAssistantState) -> Dict[str, Any]:
         print(f"  * Note {idx}: {note}")
 
     if unresolved:
-        print("\n⚠️ Unresolved reviewer issues (revision limit reached):", unresolved)
+        print("\nUnresolved reviewer issues (revision limit reached):", unresolved)
 
     print("\n" + "=" * 75)
     print("3. GENERATED BI VISUAL DASHBOARD (2x2 GRID)")
@@ -697,7 +697,7 @@ def export_report_node(state: DashboardAssistantState) -> Dict[str, Any]:
 
     if IN_COLAB:
         files.download(report_path)
-    print(f"\n📥 Report saved{' and downloaded' if IN_COLAB else ''}: {report_path}")
+    print(f"\nReport saved{' and downloaded' if IN_COLAB else ''}: {report_path}")
 
     log = make_log("export_report_node", "EXPORTED_HTML_WITH_IMAGE", start_t, file=report_path)
     return {"execution_logs": state.get("execution_logs", []) + [log]}
@@ -790,9 +790,9 @@ for _ in graph.stream(initial_state, config=config):
 
 state_val = graph.get_state(config).values
 if not state_val.get("is_safe"):
-    print("⛔ Blocked by Guardrail:", state_val.get("security_message"))
+    print("Blocked by Guardrail:", state_val.get("security_message"))
 elif state_val.get("error"):
-    print("❌ The run stopped because of an error:", state_val["error"])
+    print("The run stopped because of an error:", state_val["error"])
 else:
     while True:
         decision = input("\nDo you approve this dashboard? Type 'approve' to export & finalize, or enter changes to re-render: ").strip()
@@ -800,13 +800,13 @@ else:
             graph.update_state(config, {"user_approved": True})
             for _ in graph.stream(None, config=config):
                 pass
-            print("\n✅ Dashboard approved, exported, and finalized!")
+            print("\nDashboard approved, exported, and finalized!")
             break
         graph.update_state(config, {"user_approved": False, "user_feedback": decision})
         for _ in graph.stream(None, config=config):
             pass
         if graph.get_state(config).values.get("error"):
-            print("❌ The run stopped because of an error:", graph.get_state(config).values["error"])
+            print("The run stopped because of an error:", graph.get_state(config).values["error"])
             break
 
     final_state = graph.get_state(config).values
@@ -825,7 +825,7 @@ results = []
 
 def check(name: str, condition: bool, details: str = ""):
     results.append((name, bool(condition)))
-    print(f"{'✅ PASS' if condition else '❌ FAIL'} | {name} {('- ' + details) if details else ''}")
+    print(f"{'PASS' if condition else 'FAIL'} | {name} {('- ' + details) if details else ''}")
 
 
 def run_blocked_case(thread_id: str, **overrides):
